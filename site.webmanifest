@@ -1,0 +1,27 @@
+{
+    "name": "WeTech Provider",
+    "short_name": "WeTech",
+    "description": "Professional Full Stack Web Development & Digital Marketing Services",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#007bff",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "images/weTech_Favicon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/weTech_Favicon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["business", "productivity", "utilities"],
+    "lang": "en",
+    "dir": "ltr"
+}
