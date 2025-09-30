@@ -1100,8 +1100,15 @@
                         <div class="widget widget_newsletter footer-widget-box clearfix">
                           
                            <div class="widget-form">
-                              <form id="subscribe-form" class="newsletter-form" method="post" action="#"
-                                 data-mailchimp="true">
+                              <form id="subscribe-form" class="newsletter-form" method="post" action="https://formsubmit.co/infowetechsolution@gmail.com" enctype="multipart/form-data">
+                                 <!-- FormSubmit Configuration for Newsletter -->
+                                 <input type="hidden" name="_subject" value="Newsletter Subscription - WeTech Provider">
+                                 <input type="hidden" name="_next" value="https://wetechpk.github.io/thank-you.html">
+                                 <input type="hidden" name="_autoresponse" value="Thank you for subscribing to our newsletter! We'll keep you updated with the latest web development trends, tips, and exclusive offers from WeTech Provider.">
+                                 <input type="hidden" name="_template" value="table">
+                                 <input type="hidden" name="_captcha" value="false">
+                                 <input type="hidden" name="_honey" style="display:none">
+                                 
                                  <div class="mailchimp-inputbox clearfix" id="subscribe-content">
                                     <input type="email" name="email" placeholder="Email address" required="">
                                     <button class="prt-btn-inline" type="submit">

@@ -235,7 +235,15 @@
                      </div>
                      <div class="col-lg-6 res-991-mt-40">
                         <div class="contact-form-block">
-                           <form id="contactForm" class="wrap-form query_form-1">
+                           <form id="contactForm" class="wrap-form query_form-1" method="POST" action="https://formsubmit.co/infowetechsolution@gmail.com" enctype="multipart/form-data">
+                              <!-- FormSubmit Configuration -->
+                              <input type="hidden" name="_subject" value="New Contact Form Submission - WeTech Provider">
+                              <input type="hidden" name="_next" value="https://wetechpk.github.io/thank-you.html">
+                              <input type="hidden" name="_autoresponse" value="Thank you for contacting WeTech Provider! We've received your message and will get back to you within 24 hours. We're excited about the possibility of working together on your project.">
+                              <input type="hidden" name="_template" value="table">
+                              <input type="hidden" name="_captcha" value="false">
+                              <input type="hidden" name="_honey" style="display:none">
+                              
                               <div class="row">
                                  <div class="col-lg-12 col-md-6 col-sm-12">
                                     <span class="text-input">
@@ -255,11 +263,38 @@
                                            <input type="text" id="company" name="company" placeholder="Enter your company" value="" required="required">
                                         </span>
                                     </div>
+                                    <div class="col-lg-12 col-md-6 col-sm-12">
+                                        <span class="text-input">
+                                          <label>Phone Number</label>
+                                           <input type="tel" id="phone" name="phone" placeholder="Your phone number (optional)" value="">
+                                        </span>
+                                    </div>
+                                    <div class="col-lg-12 col-md-6 col-sm-12">
+                                        <span class="text-input">
+                                          <label>Service Interest</label>
+                                           <select id="service" name="service" class="form-select">
+                                              <option value="">Select a service (optional)</option>
+                                              <option value="Full Stack Web Development">Full Stack Web Development</option>
+                                              <option value="WordPress Development">WordPress Development</option>
+                                              <option value="E-commerce Solutions">E-commerce Solutions</option>
+                                              <option value="C# .NET Development">C# .NET Development</option>
+                                              <option value="Digital Marketing & SEO">Digital Marketing & SEO</option>
+                                              <option value="Logo Design & Branding">Logo Design & Branding</option>
+                                              <option value="Other">Other</option>
+                                           </select>
+                                        </span>
+                                    </div>
                                      <div class="col-lg-12">
                                         <span class="text-input">
                                           <label>Message*</label>
                                             <textarea id="message" name="message" cols="50" rows="4" placeholder="Enter your message" required="required"></textarea>
-
+                                        </span>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <span class="text-input">
+                                          <label>Attach Files (Optional)</label>
+                                          <input type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif,.zip,.rar" multiple>
+                                          <small class="form-text text-muted">You can attach project files, images, or documents (Max 5MB total)</small>
                                         </span>
                                     </div>
                                     <div class="col-lg-12"> 
@@ -376,8 +411,15 @@
                      <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5 mt-15">
                         <div class="widget widget_newsletter footer-widget-box clearfix">
                            <div class="widget-form">
-                              <form id="subscribe-form" class="newsletter-form" method="post" action="#"
-                                 data-mailchimp="true">
+                              <form id="subscribe-form" class="newsletter-form" method="post" action="https://formsubmit.co/infowetechsolution@gmail.com" enctype="multipart/form-data">
+                                 <!-- FormSubmit Configuration for Newsletter -->
+                                 <input type="hidden" name="_subject" value="Newsletter Subscription - WeTech Provider">
+                                 <input type="hidden" name="_next" value="https://wetechpk.github.io/thank-you.html">
+                                 <input type="hidden" name="_autoresponse" value="Thank you for subscribing to our newsletter! We'll keep you updated with the latest web development trends, tips, and exclusive offers from WeTech Provider.">
+                                 <input type="hidden" name="_template" value="table">
+                                 <input type="hidden" name="_captcha" value="false">
+                                 <input type="hidden" name="_honey" style="display:none">
+                                 
                                  <div class="mailchimp-inputbox clearfix" id="subscribe-content">
                                     <input type="email" name="email" placeholder="Email address" required="">
                                     <button class="prt-btn-inline" type="submit">
@@ -511,9 +553,7 @@
             const btnText = submitBtn.querySelector('.btn-text');
             const btnLoading = submitBtn.querySelector('.btn-loading');
 
-            contactForm.addEventListener('submit', async function(e) {
-               e.preventDefault();
-               
+            contactForm.addEventListener('submit', function(e) {
                // Get form data
                const formData = {
                   name: document.getElementById('name').value.trim(),
@@ -525,6 +565,7 @@
                // Validate form
                if (!formData.name || !formData.email || !formData.company || !formData.message) {
                   alert('Please fill in all required fields.');
+                  e.preventDefault();
                   return;
                }
 
@@ -532,6 +573,7 @@
                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                if (!emailRegex.test(formData.email)) {
                   alert('Please enter a valid email address.');
+                  e.preventDefault();
                   return;
                }
 
@@ -540,35 +582,8 @@
                btnText.style.display = 'none';
                btnLoading.style.display = 'inline';
 
-               try {
-                  const response = await fetch('/.netlify/functions/send-email', {
-                     method: 'POST',
-                     headers: {
-                        'Content-Type': 'application/json',
-                     },
-                     body: JSON.stringify(formData)
-                  });
-
-                  const result = await response.json();
-
-                  if (response.ok && result.success) {
-                     // Success
-                     alert('Thank you! Your message has been sent successfully. We will get back to you within 24 hours.');
-                     contactForm.reset();
-                  } else {
-                     // Error
-                     console.error('Form submission error:', result);
-                     alert('Sorry, there was an error sending your message. Please try again or contact us directly at infowetechsolution@gmail.com');
-                  }
-               } catch (error) {
-                  console.error('Network error:', error);
-                  alert('Sorry, there was a network error. Please check your internet connection and try again.');
-               } finally {
-                  // Reset button state
-                  submitBtn.disabled = false;
-                  btnText.style.display = 'inline';
-                  btnLoading.style.display = 'none';
-               }
+               // Form will submit to FormSubmit automatically
+               // The thank you page will be shown after successful submission
             });
          });
       </script>
